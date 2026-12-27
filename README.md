@@ -7,10 +7,34 @@ My objective extends beyond developing a functional AI application; I aim to gai
 
 Technology Stack
 ---
-* Python
-* Amazon Bedrock: For accessing and invoking AI models.
-* Amazon Titan Text Embeddings V2: Embedding model
-* ChromaDB: Vector database for storing embeddings, document chunks, metadata, and performing similarity searches.
-* Boto3: AWS SDK that enables my Python application to communicate with AWS services.
-* Markdown: To organize and store the application's knowledge base.
+* **Python**
+* **Amazon Bedrock:** For accessing and invoking AI models.
+* **Amazon Titan Text Embeddings V2:** Embedding model
+* **ChromaDB:** Vector database for storing embeddings, document chunks, metadata, and performing similarity searches.
+* **Boto3:** AWS SDK that enables my Python application to communicate with AWS services.
+* **Markdown:** To organize and store the application's knowledge base.
+
+## Application Architecture
+
+This application implements RAG architecture. Here is the proposed flow:
+```mermaid
+flowchart LR
+    subgraph Ingestion
+        A[Load documents] --> B[Split into chunks] --> C[Generate embeddings] --> D[(Vector store)]
+    end
+    subgraph Query
+        Q[User question] --> E[Similarity search] --> F[Augment prompt] --> G[Generate response]
+    end
+    D --> E
+```
+
+| Phase | Stage | What it does                                                           | Status        |
+|---|---|------------------------------------------------------------------------|---------------|
+| Ingestion | 1. Document loading | Reads the source documents into the application                        | WIP           |
+| Ingestion | 2. Document chunking | Splits documents into smaller chunks that can be searched individually | WIP           |
+| Ingestion | 3. Embedding generation | Converts each chunk into a vector that represents its meaning          |WIP |
+| Ingestion | 4. Vector storage | Stores the vectors so they can be searched                             |WIP |
+| Retrieval | 5. Similarity-based retrieval | Finds the stored chunks closest in meaning to the question             |WIP |
+| Augmentation | 6. Context augmentation | Adds the retrieved chunks to the prompt                                | WIP    |
+| Generation | 7. Response generation | Sends the augmented prompt to a language model to produce an answer    | WIP    |
 
