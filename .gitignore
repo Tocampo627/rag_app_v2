@@ -1,0 +1,28 @@
+# macOS
+.DS_Store
+
+# IDE
+.idea/
+
+# Python virtual environments
+my_venv/
+venv/
+.venv/
+
+# Python generated files
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+.aws/
+
+# Generated vector database
+chroma_db/
+
+# Test coverage
+.coverage
+htmlcov/
