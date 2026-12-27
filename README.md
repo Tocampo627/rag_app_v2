@@ -40,4 +40,14 @@ flowchart LR
 
 # Keeping RAG data in sync
 
-I learned that a RAG ingestion pipeline must maintain synchronization between source documents and stored embeddings. Sequential IDs may shift when files are added, resulting in missed updates or incorrect overwrites. To address this (at a small scale), I can use stable identifiers, such as a combination of file path and chunk index, and apply upsert operations to update modified content while assigning new records to newly added files. In the future, I can potentially consider Record Manager from LangChain 
+I learned that a RAG ingestion pipeline must maintain synchronization between source documents and stored embeddings. Sequential IDs may shift when files are added, resulting in missed updates or incorrect overwrites. To address this (at a small scale), I can use stable identifiers, such as a combination of file path and chunk index, and apply upsert operations to update modified content while assigning new records to newly added files. In the future, I can potentially consider `Record Manager` from `LangChain `
+
+# Significance of Reliable AI Responses
+
+I observed that AI-generated responses may appear confident and persuasive, yet still be incorrect. In a Retrieval-Augmented Generation (RAG) application, this issue arises when the knowledge base contains outdated, incomplete, or inaccurately stored information.
+
+For instance, if a company updates an internal policy but the ingestion pipeline does not update the corresponding records in the vector database, the language model may continue to generate responses based on the outdated policy.
+
+This realization clarified that AI reliability depends not only on the capabilities of the language model but also on the accuracy, consistency, and timeliness of the information it receives.
+
+I recognize that maintaining a reliable data ingestion and synchronization process is essential for developing trustworthy AI applications.
