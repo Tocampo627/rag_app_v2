@@ -38,3 +38,6 @@ flowchart LR
 | Augmentation | 6. Context augmentation | Adds the retrieved chunks to the prompt                                | WIP    |
 | Generation | 7. Response generation | Sends the augmented prompt to a language model to produce an answer    | WIP    |
 
+# Keeping RAG data in sync
+
+I learned that a RAG ingestion pipeline must maintain synchronization between source documents and stored embeddings. Sequential IDs may shift when files are added, resulting in missed updates or incorrect overwrites. To address this (at a small scale), I can use stable identifiers, such as a combination of file path and chunk index, and apply upsert operations to update modified content while assigning new records to newly added files. In the future, I can potentially consider Record Manager from LangChain 
