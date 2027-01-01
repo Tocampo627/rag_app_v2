@@ -28,15 +28,15 @@ flowchart LR
     D --> E
 ```
 
-| Phase | Stage | What it does                                                           | Status        |
-|---|---|------------------------------------------------------------------------|---------------|
-| Ingestion | 1. Document loading | Reads the source documents into the application                        | WIP           |
-| Ingestion | 2. Document chunking | Splits documents into smaller chunks that can be searched individually | WIP           |
-| Ingestion | 3. Embedding generation | Converts each chunk into a vector that represents its meaning          |WIP |
-| Ingestion | 4. Vector storage | Stores the vectors so they can be searched                             |WIP |
-| Retrieval | 5. Similarity-based retrieval | Finds the stored chunks closest in meaning to the question             |WIP |
-| Augmentation | 6. Context augmentation | Adds the retrieved chunks to the prompt                                | WIP    |
-| Generation | 7. Response generation | Sends the augmented prompt to a language model to produce an answer    | WIP    |
+| Phase | Stage | What it does                                                           | Status   |
+|---|---|------------------------------------------------------------------------|----------|
+| Ingestion | 1. Document loading | Reads the source documents into the application                        | Complete |
+| Ingestion | 2. Document chunking | Splits documents into smaller chunks that can be searched individually | Complete      |
+| Ingestion | 3. Embedding generation | Converts each chunk into a vector that represents its meaning          | Complete      |
+| Ingestion | 4. Vector storage | Stores the vectors so they can be searched                             | Complete      |
+| Retrieval | 5. Similarity-based retrieval | Finds the stored chunks closest in meaning to the question             | WIP      |
+| Augmentation | 6. Context augmentation | Adds the retrieved chunks to the prompt                                | WIP      |
+| Generation | 7. Response generation | Sends the augmented prompt to a language model to produce an answer    | WIP      |
 
 My Notes on what I am learning:
 ---
