@@ -42,8 +42,11 @@ My Notes on what I am learning:
 ---
 ### Keeping RAG data in sync
 
-I learned that a RAG ingestion pipeline must maintain synchronization between source documents and stored embeddings. Sequential IDs may shift when files are added, resulting in missed updates or incorrect overwrites. To address this (at a small scale), I can use stable identifiers, such as a combination of file path and chunk index, and apply upsert operations to update modified content while assigning new records to newly added files. In the future, I can potentially consider `Record Manager` from `LangChain `
+My first version used sequential IDs (file name plus chunk index). Those IDs can shift when a document changes, and old chunks can be left behind.
 
+I now create each ID from a SHA-256 hash of the source file name and chunk text. On each run, the pipeline compares the IDs from the current documents with those in ChromaDB, embeds only what is missing, and deletes what no longer exists.
+
+One limitation is that chunks are a fixed size, so adding text early in a file can shift the later chunks and cause them to be embedded again. Splitting by Markdown heading could reduce this.
 ### Significance of Reliable AI Responses
 
 I observed that AI-generated responses may appear confident and persuasive, yet still be incorrect. In a Retrieval-Augmented Generation (RAG) application, this issue arises when the knowledge base contains outdated, incomplete, or inaccurately stored information.
